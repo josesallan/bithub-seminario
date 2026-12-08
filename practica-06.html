@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica 06: Medidor de ruido (Sonómetro) · BBC micro:bit</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- Cabecera y menú unificados desde layout.js -->
+  <div id="header-include"></div>
+
+  <main class="container">
+    <div class="ficha-box">
+      <!-- Cabecera de Nivel Intermedio (Magenta) -->
+      <div class="ficha-header intermedio">
+        <div>
+          <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; opacity:0.9;">Práctica Nº 06 · Nivel: Intermedio</span>
+          <h2 style="font-size:1.45rem; margin-top:4px;">Medidor de ruido en el aula (Sonómetro)</h2>
+        </div>
+        <span style="background:rgba(255,255,255,0.2); padding:5px 14px; border-radius:14px; font-weight:600; font-size:0.88rem;">⏱️ 45 min</span>
+      </div>
+
+      <div class="ficha-body">
+        <section class="ficha-seccion">
+          <h3>1. 🎯 Objetivo de la práctica</h3>
+          <p>
+            En esta práctica convertiremos la <strong>BBC micro:bit v2</strong> en un sonómetro de aula utilizando su <strong>micrófono integrado</strong> para medir el nivel de ruido ambiental en tiempo real.
+          </p>
+          <p>
+            Aprenderemos a leer una señal analógica de sonido (de <span class="code-inline">0</span> a <span class="code-inline">255</span>), a visualizar su intensidad en la matriz LED mediante un <strong>gráfico de barras</strong> y a programar una alerta visual cuando el volumen supere un umbral determinado.
+          </p>
+        </section>
+
+        <section class="ficha-seccion">
+          <h3>2. 🛠️ Materiales y recursos</h3>
+          <ul>
+            <li>Placa <strong>BBC micro:bit v2</strong> (imprescindible para disponer de micrófono integrado y LED indicador de sonido).</li>
+            <li>Cable USB de datos (evita cables solo de carga si no aparece la unidad en el equipo).</li>
+            <li>Ordenador con acceso a <a href="https://makecode.microbit.org" target="_blank" rel="noopener noreferrer" style="color:var(--magenta); font-weight:600;">Microsoft MakeCode</a> (no hace falta registro previo para empezar).</li>
+          </ul>
+        </section>
+
+        <section class="ficha-seccion">
+          <h3>3. 📋 Pasos a seguir (Desarrollo)</h3>
+
+          <div class="phase-box intermedio">
+            <h4>Fase A: Lectura del micrófono y gráfico de barras en el simulador</h4>
+            <ol>
+              <li>Entra en MakeCode y crea un nuevo proyecto llamado <span class="code-inline">P06 Sonómetro - TuNombre</span>.</li>
+              <li>Dentro del bloque <span class="block block-basico">para siempre</span> (categoría <span class="block block-basico">Básico</span>), ve a <span class="block block-led">Led</span> (o <span class="block block-basico">Básico &rarr; Más</span>) y arrastra <span class="block block-led block-wrap">trazar gráfico de barras de ... hasta ...</span>.</li>
+              <li>Abre la categoría <span class="block block-entrada">Entrada</span>, localiza el bloque de valor <span class="block block-entrada">nivel de sonido</span> e insértalo en el primer hueco (el del valor actual).</li>
+              <li>En el segundo hueco (tras <strong>hasta</strong>), escribe <span class="code-inline">255</span> para fijar el valor máximo de referencia de la escala.</li>
+              <li>Prueba el <strong>simulador</strong> de MakeCode: mueve el control deslizante del micrófono virtual y observa cómo cambia la altura de las barras en la matriz LED.</li>
+            </ol>
+
+            <div class="consejo-box">
+              <div class="consejo-titulo">🧩 Anatomía del bloque: ¿qué recibe <code>trazar gráfico de barras</code>?</div>
+              <p style="margin:0;">Este bloque necesita <strong>dos valores</strong> para calcular qué proporción de la matriz LED (de 0 a 5 filas) debe encender:</p>
+              <div class="bloque-huecos">
+                <div class="bloque-hueco-item">
+                  <strong>1.º hueco — Valor actual (<code>de ...</code>)</strong>
+                  <span style="font-size:0.88rem; color:var(--text-muted);">Es la lectura en tiempo real del sensor: aquí colocamos <span class="block block-entrada">nivel de sonido</span> (que varía de <span class="code-inline">0</span> a <span class="code-inline">255</span>).</span>
+                </div>
+                <div class="bloque-hueco-item">
+                  <strong>2.º hueco — Valor máximo (<code>hasta ...</code>)</strong>
+                  <span style="font-size:0.88rem; color:var(--text-muted);">Es el tope de escala que representa la matriz llena. Ponemos <span class="code-inline">255</span> (o un número menor, como <span class="code-inline">128</span>, si quieres que se llene antes con sonidos medios).</span>
+                </div>
+              </div>
+            </div>
+
+            <figure class="figura-practica compacta">
+              <img src="imagenes/6.1.png" alt="Simulador de MakeCode mostrando el control de sonido y el gráfico de barras en la matriz LED">
+              <figcaption>Figura 6.1 · Comprobación del nivel de sonido y del gráfico de barras en el simulador de MakeCode.</figcaption>
+            </figure>
+          </div>
+
+        <div class="phase-box intermedio">
+            <h4>Fase B: Programación de la alerta por exceso de ruido</h4>
+            <ol start="6">
+              <li>En la categoría <span class="block block-logica">Lógica</span>, arrastra un bloque <span class="block block-logica">si ... entonces</span> debajo del gráfico de barras, dentro de <span class="block block-basico">para siempre</span>.</li>
+              <li>Sustituye el hueco hexagonal de condición por una comparación de <span class="block block-logica">Lógica</span>: <span class="block block-entrada">nivel de sonido</span> <span class="block block-logica">&gt;</span> <span class="code-inline">150</span>. (Podrás ajustar este umbral según el ruido normal del aula).</li>
+              <li><strong>Alerta visual:</strong> dentro de <strong>entonces</strong>, coloca un bloque <span class="block block-basico">mostrar icono</span> (por ejemplo, una cruz o una cara de enfado) y, justo debajo, una <span class="block block-basico">pausa (ms)</span> de <span class="code-inline">500</span> ms para que el aviso se vea con claridad antes de volver al gráfico de barras.</li>
+              <li><strong>Aviso sonoro opcional (micro:bit v2):</strong> si quieres añadir un pitido corto al superar el umbral, ve a la categoría <span class="block block-musica">Música</span> (apartado <em>Tono</em>) y arrastra <span class="block block-musica block-wrap">reproduce secuencia tono Do medio durante 1 pulso en modo hasta que termine</span> dentro de <strong>entonces</strong>. Puedes cambiar la nota desplegando <span class="code-inline">Do medio</span> y ajustar el número de pulsos (por ejemplo, <span class="code-inline">1/2</span> o <span class="code-inline">1</span>) para que sea breve.</li>
+            </ol>
+
+            <div class="consejo-box">
+              <div class="consejo-titulo">🎵 Sobre el bloque de tono en el aula</div>
+              <p style="margin:0;">En la categoría <span class="block block-musica">Música</span> encontrarás este bloque en el grupo <strong>Tono</strong>, con la nota, la duración en pulsos y el modo de reproducción. Durante el trabajo en grupo conviene mantenerlo breve o desactivado para que el aula no se llene de pitidos simultáneos.</p>
+            </div>
+
+            <div class="callout">
+              ⚠️ <strong>Cuidado con <code>borrar la pantalla</code>:</strong> Si colocas <span class="block block-basico">borrar la pantalla</span> en el bucle, borrarás en cada vuelta el gráfico de barras que acabas de dibujar. Deja que el gráfico de barras actúe como base visual y usa el icono cuando se supere el umbral.
+            </div>
+
+            <div class="callout-info callout">
+              🎙️ <strong>Indicador físico en micro:bit v2:</strong> Al activar el sensor de sonido se enciende un pequeño LED junto al icono del micrófono en la parte frontal de la placa. Si no aparece o no responde, revisa el modelo de placa o el cable USB.
+            </div>
+
+            <div class="consejo-box intermedio">
+              <div class="consejo-titulo">🔌 Ampliación: los terminales <code>0</code> y <code>GND</code> de la placa</div>
+              <p style="margin:0 0 8px 0;">En el borde inferior de la micro:bit tienes los terminales grandes (pines de conexión) etiquetados como <strong>0, 1, 2, 3V y GND</strong>. Conectar dos cables o pinzas cocodrilo a <strong>0</strong> y <strong>GND</strong> permite sacar señal hacia el exterior para cerrar un circuito (por ejemplo, enviar la señal de sonido/tono a un altavoz externo o a un elemento de comprobación, teniendo en cuenta que la placa trabaja a baja tensión y no sustituye a un amplificador potente).</p>
+              <p style="margin:0;">Es un primer paso ideal para futuras prácticas de electrónica y robótica, donde estos pines sirven tanto para sacar señales como para conectar sensores y actuadores externos.</p>
+              <figure class="figura-practica compacta">
+                <img src="imagenes/6.2.png" alt="Simulador de BBC micro:bit V2 mostrando el nivel de sonido 128, tres filas de barras iluminadas y los pines 0, 1, 2, 3V y GND en la parte inferior">
+                <figcaption>Figura 6.2 · Lectura del micrófono en el simulador (128) y ubicación de los terminales 0 y GND en la parte inferior de la micro:bit V2.</figcaption>
+              </figure>
+            </div>
+          </div>
+        <section class="caja-conclusiones">
+          <h3 style="font-size:1.05rem; margin-bottom:8px;">4. 💡 Conclusiones y resultados (Responde en tu memoria)</h3>
+          <ul style="padding-left:20px; font-size:0.93rem; color:var(--text-muted);">
+            <li>¿Qué comportamiento observas en el simulador al mover el nivel de sonido y cómo se compara con lo que ocurre en la placa real en silencio y al hablar en equipo?</li>
+            <li>¿Qué sucede si bajas demasiado el umbral de alerta (por ejemplo, a <span class="code-inline">50</span>) o si lo subes mucho (por ejemplo, a <span class="code-inline">220</span>)?</li>
+            <li>¿Qué pistas visuales te ayudan a comprobar si el sensor de sonido está activo y si el archivo <span class="code-inline">.hex</span> se ha volcado bien en <span class="code-inline">MICROBIT</span>?</li>
+          </ul>
+        </section>
+
+        <section class="caja-mejora">
+          <h3 style="font-size:1.05rem; color:#92400e; margin-bottom:8px;">5. 🚀 Propuestas de mejora (Ampliación)</h3>
+          <ul style="padding-left:20px; font-size:0.93rem; color:#78350f;">
+            <li><strong>Alerta por ruido sostenido:</strong> Usa una variable o contador para que el aviso solo salte si el nivel supera el umbral durante varios ciclos seguidos, evitando saltos por un golpe aislado.</li>
+            <li><strong>Semáforo de niveles:</strong> Muestra distintos iconos o tonos según tres tramos de ruido (silencio/trabajo suave, conversación moderada y exceso de ruido).</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="bottom-actions">
+      <!-- layout.js gestiona los enlaces dinámicos de Anterior/Siguiente aquí -->
+    </div>
+
+    <!-- Pie de página unificado desde layout.js -->
+    <div id="footer-include"></div>
+  </main>
+
+  <script src="layout.js"></script>
+</body>
+</html>

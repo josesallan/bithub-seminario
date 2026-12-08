@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 
+    =============================================================================
+    GUÍA PARA EL PROFESORADO / AUTORES DE PRÁCTICAS
+    =============================================================================
+    1. Guarda una copia de este archivo con el nombre: practica-XX.html (ej: practica-02.html).
+    2. Modifica el <title> y los campos entre corchetes [...] de esta plantilla.
+    3. Selecciona el nivel en la cabecera cambiando la clase de <div class="ficha-header">:
+         - Nivel Inicial / Básico:   class="ficha-header"             (Verde azulado)
+         - Nivel Intermedio:         class="ficha-header intermedio"  (Magenta)
+         - Nivel Avanzado:           class="ficha-header avanzado"    (Ámbar / Dorado)
+    4. Para registrar la práctica en el menú desplegable y botones de navegación:
+         - Abre layout.js y añade una línea con su archivo y título en el array "practicas".
+    
+    -----------------------------------------------------------------------------
+    CHULETA DE BLOQUES MAKECODE (Copiar y pegar según proceda):
+    -----------------------------------------------------------------------------
+    <span class="block block-basico">Básico</span>
+    <span class="block block-entrada">Entrada</span>
+    <span class="block block-musica">Música</span>
+    <span class="block block-led">LED</span>
+    <span class="block block-radio">Radio</span>
+    <span class="block block-bucles">Bucles</span>
+    <span class="block block-logica">Lógica</span>
+    <span class="block block-variables">Variables</span>
+    <span class="block block-matematica">Matemáticas</span>
+    <span class="code-inline">código, número o valor</span>
+    =============================================================================
+  -->
+  <title>Práctica [XX]: [Título de la Práctica] · micro:bit 4º ESO</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- Cabecera institucional y barra de navegación inyectadas por layout.js -->
+  <div id="header-include"></div>
+
+  <main class="container">
+    <div class="ficha-box">
+
+      <!-- CABECERA DE LA FICHA -->
+      <!-- Usa: "ficha-header" (Inicial) | "ficha-header intermedio" | "ficha-header avanzado" -->
+      <div class="ficha-header">
+        <div>
+          <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; opacity:0.9;">
+            Práctica Nº [XX] · Nivel: [Inicial / Intermedio / Avanzado]
+          </span>
+          <h2 style="font-size:1.45rem; margin-top:4px;">[Título Completo de la Práctica]</h2>
+        </div>
+        <span style="background:rgba(255,255,255,0.2); padding:5px 14px; border-radius:14px; font-weight:600; font-size:0.88rem;">
+          ⏱️ [50] min
+        </span>
+      </div>
+
+      <div class="ficha-body">
+
+        <!-- SECCIÓN 1: OBJETIVO -->
+        <section class="ficha-seccion">
+          <h3>1. 🎯 Objetivo de la práctica</h3>
+          <p>
+            [Describe con claridad el reto pedagógico: qué problema resuelve el montaje, qué sensores o actuadores 
+            se emplean y qué conceptos de pensamiento computacional aprenderá el alumnado (variables, condicionales, bucles, etc.).]
+          </p>
+        </section>
+
+        <!-- SECCIÓN 2: MATERIALES -->
+        <section class="ficha-seccion">
+          <h3>2. 🛠️ Materiales y recursos</h3>
+          <ul>
+            <li>Placa <strong>BBC micro:bit</strong> (v1 o v2).</li>
+            <li>Cable de datos micro-USB.</li>
+            <li>Ordenador con conexión a Internet y navegador compatible.</li>
+            <li>Acceso al entorno web <a href="https://makecode.microbit.org" target="_blank" rel="noopener noreferrer" style="color:var(--magenta); font-weight:600;">Microsoft MakeCode</a>.</li>
+            <!-- Descomenta y añade si requiere hardware adicional:
+            <li>Cables con pinzas de cocodrilo / Portapilas / Zumbador externo / Sensores.</li>
+            -->
+          </ul>
+        </section>
+
+        <!-- SECCIÓN 3: DESARROLLO POR FASES -->
+        <section class="ficha-seccion">
+          <h3>3. 📋 Pasos a seguir (Desarrollo)</h3>
+
+          <!-- FASE A -->
+          <div class="phase-box">
+            <h4>Fase A: Preparación y lectura de entradas</h4>
+            <ol>
+              <li>Entra en MakeCode y crea un <strong>+ Nuevo proyecto</strong> titulado <span class="code-inline">P[XX] - TuNombre</span>.</li>
+              <li>Abre el cajón <span class="block block-entrada">Entrada</span> y selecciona el bloque <span class="block block-entrada">[nombre del bloque]</span>.</li>
+              <li>[Explica paso a paso qué debe encajar el alumno].</li>
+            </ol>
+          </div>
+
+          <!-- FASE B -->
+          <div class="phase-box">
+            <h4>Fase B: Lógica de control y procesamiento</h4>
+            <ol start="4">
+              <li>Abre la categoría <span class="block block-logica">Lógica</span> y añade una estructura condicional <span class="block block-logica">si ... entonces ... si no</span>.</li>
+              <li>En la condición, compara los datos usando <span class="block block-logica">&lt;</span> o <span class="block block-logica">&gt;</span> con un umbral de referencia.</li>
+              <li>Dentro de la rama correspondiente, muestra la respuesta en pantalla usando <span class="block block-basico">mostrar icono</span> o <span class="block block-basico">mostrar número</span>.</li>
+            </ol>
+
+            <!-- CAJA DE PISTA / AVISO DIDÁCTICO -->
+            <div class="callout">
+              💡 <strong>Pista de programación:</strong> [Añade aquí una aclaración, un error común a evitar o una explicación técnica sobre el funcionamiento del sensor].
+            </div>
+          </div>
+
+          <!-- FASE C -->
+          <div class="phase-box">
+            <h4>Fase C: Simulación y volcado a la placa física</h4>
+            <ol start="7">
+              <li>Verifica el comportamiento en el <strong>Simulador virtual</strong> de la izquierda (ajusta los controles interactivos si usas sensores).</li>
+              <li>Conecta la micro:bit al ordenador con el cable USB y descarga el archivo <span class="code-inline">.hex</span>.</li>
+              <li>Arrastra el archivo <span class="code-inline">.hex</span> descargado a la unidad USB llamada <span class="code-inline">MICROBIT</span>.</li>
+            </ol>
+          </div>
+
+        </section>
+
+        <!-- SECCIÓN 4: CONCLUSIONES -->
+        <section class="caja-conclusiones">
+          <h3 style="font-size:1.05rem; margin-bottom:8px;">4. 💡 Conclusiones y resultados (Responde en tu memoria)</h3>
+          <ul style="padding-left:20px; font-size:0.93rem; color:var(--text-muted);">
+            <li>¿Ha respondido la placa física exactamente igual que el simulador o has notado alguna variación?</li>
+            <li>¿Qué función cumple la variable o el umbral definido y cómo cambiaría el comportamiento si varias ese valor?</li>
+            <li>[Pregunta de reflexión orientada a entender el algoritmo o detectar fallos comunes].</li>
+          </ul>
+        </section>
+
+        <!-- SECCIÓN 5: AMPLIACIÓN -->
+        <section class="caja-mejora">
+          <h3 style="font-size:1.05rem; color:#92400e; margin-bottom:8px;">5. 🚀 Propuestas de mejora (Ampliación)</h3>
+          <ul style="padding-left:20px; font-size:0.93rem; color:#78350f;">
+            <li><strong>Reto extra 1:</strong> [Propón un añadido para subir nota, por ejemplo añadir avisos sonoros con <span class="block block-musica">Música</span>].</li>
+            <li><strong>Reto extra 2:</strong> [Propón una ampliación libre o interactiva con botones o sensores adicionales].</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Navegación inferior inyectada por layout.js -->
+    <div class="bottom-actions"></div>
+
+    <!-- Pie de página común inyectado por layout.js -->
+    <div id="footer-include"></div>
+  </main>
+
+  <script src="layout.js"></script>
+</body>
+</html>

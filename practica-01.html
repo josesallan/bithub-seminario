@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica 01: Latido y credenciales · BBC micro:bit</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- Cabecera y menú dinámicos desde layout.js -->
+  <div id="header-include"></div>
+
+  <main class="container">
+    <div class="ficha-box">
+      <!-- Cabecera Nivel Inicial (Verde azulado por defecto) -->
+      <div class="ficha-header">
+        <div>
+          <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; opacity:0.9;">Práctica Nº 01 · Nivel: Inicial</span>
+          <h2 style="font-size:1.45rem; margin-top:4px;">Latido y credenciales digitales</h2>
+        </div>
+        <span style="background:rgba(255,255,255,0.2); padding:5px 14px; border-radius:14px; font-weight:600; font-size:0.88rem;">⏱️ 50 min</span>
+      </div>
+
+      <div class="ficha-body">
+        <!-- 1. Objetivo -->
+        <section class="ficha-seccion">
+          <h3>1. 🎯 Objetivo de la práctica</h3>
+          <p>
+            ¡Bienvenidos al laboratorio! En esta primera sesión vamos a tomar el control de la matriz de 25 luces rojas (LEDs) de la placa <strong>BBC micro:bit</strong>. 
+            El objetivo es doble: primero, programaremos una animación infinita que simule el latido de un corazón humano; segundo, haremos que la placa nos salude mostrando nuestro nombre como si fuera una credencial digital o un panel publicitario. 
+            Por el camino, aprenderemos a manejar el entorno de programación, a usar el simulador y a transferir el código compilado a la placa física.
+          </p>
+        </section>
+
+        <!-- 2. Materiales -->
+        <section class="ficha-seccion">
+          <h3>2. 🛠️ Materiales y recursos</h3>
+          <ul>
+            <li>Placa <strong>BBC micro:bit</strong> (v1 o v2).</li>
+            <li>Cable de datos micro-USB.</li>
+            <li>Ordenador con navegador web y acceso a <a href="https://makecode.microbit.org" target="_blank" rel="noopener noreferrer" style="color:var(--magenta); font-weight:600;">Microsoft MakeCode</a>.</li>
+          </ul>
+        </section>
+
+        <!-- 3. Pasos a seguir -->
+        <section class="ficha-seccion">
+          <h3>3. 📋 Pasos a seguir (Desarrollo)</h3>
+          
+          <!-- Fase A -->
+          <div class="phase-box">
+            <h4>Fase A: Acceso y reconocimiento del entorno</h4>
+            <ol>
+              <li>Abre tu navegador y entra en <a href="https://makecode.microbit.org" target="_blank" rel="noopener noreferrer" style="color:var(--teal); font-weight:600;">makecode.microbit.org</a>. No necesitas registrarte ni introducir contraseñas.</li>
+              <li>Haz clic en el botón morado <strong>+ Nuevo proyecto</strong>. Titula el proyecto como <span class="code-inline">P01 Latido - TuNombre</span> (sustituyendo <em>TuNombre</em> por el tuyo) y pulsa <em>Crear</em>.</li>
+              <li>Observa la pantalla de trabajo, organizada en tres áreas clave:
+                <ul>
+                  <li><strong>Izquierda:</strong> El Simulador interactivo (micro:bit virtual para probar el programa en tiempo real).</li>
+                  <li><strong>Centro:</strong> Los cajones de herramientas organizados por colores (<span class="block block-basico">Básico</span>, <span class="block block-entrada">Entrada</span>, <span class="block block-musica">Música</span>...).</li>
+                  <li><strong>Derecha:</strong> El lienzo de programación, donde ya te esperan dos bloques fundamentales: <span class="block block-basico">al iniciar</span> y <span class="block block-basico">para siempre</span>.</li>
+                </ul>
+              </li>
+            </ol>
+
+            <div class="consejo-box teal">
+              <div class="consejo-titulo">🧭 Consejo: guíate por el color de cada categoría</div>
+              <p style="margin:0;">Si en algún momento no recuerdas dónde está un bloque, fíjate en su color: los bloques azules pertenecen a <span class="block block-basico">Básico</span> y los de color fucsia o magenta a <span class="block block-entrada">Entrada</span>.</p>
+            </div>
+
+            <figure class="figura-practica">
+              <img src="imagenes/1.1.png" alt="Vista general del editor de Microsoft MakeCode con las tres zonas principales marcadas: simulador, categorías de bloques y lienzo de programación">
+              <figcaption>Figura 1.1. Las tres zonas principales del entorno MakeCode para micro:bit.</figcaption>
+            </figure>
+          </div>
+
+          <!-- Fase B -->
+          <div class="phase-box">
+            <h4>Fase B: Programando el latido y el nombre</h4>
+            <ol start="4">
+              <li><strong>Las credenciales:</strong> Todo lo colocado dentro del bloque <span class="block block-basico">al iniciar</span> se ejecutará <em>una sola vez</em> al encenderse la placa. Ve a la categoría <span class="block block-basico">Básico</span>, arrastra el bloque <span class="block block-basico">mostrar cadena</span> y encájalo dentro de <span class="block block-basico">al iniciar</span>. Cambia el texto <span class="code-inline">"Hello!"</span> por tu nombre.</li>
+              <li><strong>El latido:</strong> Todo lo que esté dentro de <span class="block block-basico">para siempre</span> se repetirá en un bucle sin fin. En la categoría <span class="block block-basico">Básico</span>, toma el bloque <span class="block block-basico">mostrar icono</span> (con el corazón grande ❤️) y colócalo dentro de <span class="block block-basico">para siempre</span>.</li>
+              <li>Añade otro bloque <span class="block block-basico">mostrar icono</span> justo debajo y haz clic en la flecha para seleccionar el corazón pequeño.</li>
+            </ol>
+
+            <div class="consejo-box teal">
+              <div class="consejo-titulo">💡 Consejo: duplicar bloques con el botón derecho</div>
+              <p style="margin:0;">En lugar de volver a buscar el bloque en <span class="block block-basico">Básico</span>, haz <strong>clic derecho</strong> sobre el bloque <span class="block block-basico">mostrar icono</span> que ya tienes y selecciona <strong>Duplicar</strong>. Después colócalo debajo y cámbialo al corazón pequeño.</p>
+            </div>
+
+            <figure class="figura-practica">
+              <img src="imagenes/1.2.png" alt="Bloques programados en MakeCode: mostrar cadena dentro de al iniciar y dos bloques mostrar icono dentro de para siempre">
+              <figcaption>Figura 1.2. Montaje de bloques para la credencial inicial y el latido continuo.</figcaption>
+            </figure>
+
+            <ol start="7">
+              <li>Comprueba el <strong>Simulador</strong>: espera a que termine de desplazarse tu nombre letra a letra y observa cómo, a continuación, el corazón late alternando entre el tamaño grande y el pequeño.</li>
+            </ol>
+
+            <figure class="figura-practica">
+              <div class="figuras-par">
+                <img src="imagenes/1.3.png" alt="Matriz LED del simulador mostrando el corazón grande">
+                <img src="imagenes/1.4.png" alt="Matriz LED del simulador mostrando el corazón pequeño">
+              </div>
+              <figcaption>Figuras 1.3 y 1.4. Alternancia del latido en la matriz LED: corazón grande (izquierda) y corazón pequeño (derecha).</figcaption>
+            </figure>
+          </div>
+
+          <!-- Fase C -->
+          <div class="phase-box">
+            <h4>Fase C: Volcado y prueba en la placa real</h4>
+            <ol start="8">
+              <li>Conecta la placa micro:bit al ordenador con el cable USB. Verás iluminarse un LED en la parte posterior.</li>
+              <li>En tu ordenador aparecerá una nueva unidad de disco llamada <span class="code-inline">MICROBIT</span> (igual que si conectaras una memoria USB). Si no aparece, revisa la conexión o prueba otro cable de datos.</li>
+              <li>En MakeCode, pulsa el botón morado <strong>Descargar</strong> (esquina inferior izquierda) para guardar el archivo <span class="code-inline">.hex</span>.</li>
+              <li>Copia o arrastra el archivo <span class="code-inline">.hex</span> descargado al interior de la unidad <span class="code-inline">MICROBIT</span>.</li>
+            </ol>
+
+            <div class="consejo-box teal">
+              <div class="consejo-titulo">🔌 Consejo: ¿no aparece la unidad <code>MICROBIT</code>?</div>
+              <p style="margin:0;">Algunos cables micro-USB sirven solo para cargar y no transmiten datos. Si la placa se enciende pero no ves <span class="code-inline">MICROBIT</span> en el equipo, cambia de cable o de puerto USB.</p>
+            </div>
+
+            <div class="callout">
+              💡 <strong>¿Cómo saber si se ha transferido bien?</strong> Mientras el programa se copia, el LED amarillo posterior parpadeará rápidamente. En cuanto termine, la placa se reiniciará sola y comenzará a ejecutar tu código de forma autónoma.
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Conclusiones -->
+        <section class="caja-conclusiones">
+          <h3 style="font-size:1.05rem; margin-bottom:8px;">4. 💡 Conclusiones y resultados (Responde en tu memoria)</h3>
+          <ul style="padding-left:20px; font-size:0.93rem; color:var(--text-muted);">
+            <li>Pruébalo en el simulador: si trasladas el bloque <span class="block block-basico">mostrar cadena</span> dentro de <span class="block block-basico">para siempre</span> antes de los corazones, ¿qué ocurre? ¿Por qué es crucial mantenerlo en <span class="block block-basico">al iniciar</span>?</li>
+            <li>¿A qué ritmo late el corazón? Si vas a <span class="block block-basico">Básico</span> y agregas un bloque de <span class="block block-basico">pausa (ms)</span> entre ambos iconos, ¿cómo harías para simular un latido lento en reposo? Recuerda que <span class="code-inline">1000 ms = 1 segundo</span>.</li>
+            <li>¿Has detectado alguna diferencia de velocidad o brillo entre el simulador y la placa física real?</li>
+          </ul>
+        </section>
+
+        <!-- 5. Propuestas de mejora -->
+        <section class="caja-mejora">
+          <h3 style="font-size:1.05rem; color:#92400e; margin-bottom:8px;">5. 🚀 Propuestas de mejora (Ampliación)</h3>
+          <ul style="padding-left:20px; font-size:0.93rem; color:#78350f;">
+            <li><strong>Animación personalizada fotograma a fotograma:</strong> En lugar de iconos predefinidos, utiliza varios bloques <span class="block block-basico">mostrar leds</span> para diseñar tu propia animación (un cohete despegando, una cara guiñando el ojo o lluvia cayendo).</li>
+            <li><strong>Pausas calibradas:</strong> Experimenta con distintas duraciones en <span class="block block-basico">pausa (ms)</span> para lograr un efecto visual más realista y fluido.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- Navegación inferior inyectada por layout.js -->
+    <div class="bottom-actions"></div>
+
+    <!-- Pie de página común inyectado por layout.js -->
+    <div id="footer-include"></div>
+  </main>
+
+  <script src="layout.js"></script>
+</body>
+</html>

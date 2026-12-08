@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica 05: Luz automática nocturna / Farola · micro:bit 4º ESO</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- Cabecera institucional y navegación común inyectadas desde layout.js -->
+  <div id="header-include"></div>
+
+  <main class="container">
+    <div class="ficha-box">
+      <!-- Cabecera Nivel Intermedio (Magenta) -->
+      <div class="ficha-header intermedio">
+        <div>
+          <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; opacity:0.9;">Práctica Nº 05 · Nivel: Intermedio</span>
+          <h2 style="font-size:1.45rem; margin-top:4px;">Luz automática nocturna / Farola</h2>
+        </div>
+        <span style="background:rgba(255,255,255,0.2); padding:5px 14px; border-radius:14px; font-weight:600; font-size:0.88rem;">⏱️ 50 min</span>
+      </div>
+
+      <div class="ficha-body">
+        <!-- 1. Objetivo -->
+        <section class="ficha-seccion">
+          <h3>1. 🎯 Objetivo de la práctica</h3>
+          <p>
+            En esta práctica aprenderemos a utilizar la matriz LED de la <strong>BBC micro:bit</strong> no solo como pantalla de salida, sino como un <strong>sensor de luz ambiental</strong>. El objetivo principal es programar un sistema automático de alumbrado público (una farola inteligente) que detecte cuando cae la noche y encienda automáticamente su iluminación, apagándose de nuevo al detectar luz solar suficiente.
+          </p>
+          <p>
+            Aprenderemos a leer valores analógicos de luminosidad en una escala de 0 a 255 y a tomar decisiones automatizadas mediante estructuras condicionales analógicas (operadores lógicos de comparación).
+          </p>
+        </section>
+
+        <!-- 2. Materiales -->
+        <section class="ficha-seccion">
+          <h3>2. 🛠️ Materiales y recursos</h3>
+          <ul>
+            <li>Placa <strong>BBC micro:bit</strong> (v1 o v2).</li>
+            <li>Cable de datos micro-USB.</li>
+            <li>Ordenador con navegador web y acceso a <a href="https://makecode.microbit.org" target="_blank" rel="noopener noreferrer" style="color:var(--magenta); font-weight:600;">Microsoft MakeCode</a>.</li>
+            <li>Opcional: Una linterna, la linterna del teléfono móvil o tapar la placa con la mano para las comprobaciones físicas.</li>
+          </ul>
+        </section>
+
+        <!-- 3. Pasos a seguir -->
+        <section class="ficha-seccion">
+          <h3>3. 📋 Pasos a seguir (Desarrollo)</h3>
+
+          <!-- Fase A -->
+          <div class="phase-box intermedio">
+            <h4>Fase A: Medición del nivel de luz ambiental</h4>
+            <ol>
+              <li>Entra en MakeCode y crea un <strong>+ Nuevo proyecto</strong> titulado <span class="code-inline">P05 Farola - TuNombre</span>.</li>
+              <li>Abre el cajón <span class="block block-entrada">Entrada</span> y localiza el bloque redondo <span class="block block-entrada">nivel de luz</span>. Este bloque devuelve un número entre <span class="code-inline">0</span> (oscuridad total) y <span class="code-inline">255</span> (luz máxima).</li>
+              <li>Para comprobar cuánta luz hay en tu aula, coloca dentro del bloque <span class="block block-entrada">al presionar el botón A</span> el bloque <span class="block block-basico">mostrar número</span> de la categoría <span class="block block-basico">Básico</span> pasando como parámetro el <span class="block block-entrada">nivel de luz</span>.</li>
+            </ol>
+          </div>
+
+          <!-- Fase B -->
+          <div class="phase-box intermedio">
+            <h4>Fase B: Programación del control condicional automático</h4>
+            <ol start="4">
+              <li>Abre la categoría <span class="block block-logica">Lógica</span> y arrastra una estructura condicional <span class="block block-logica">si ... entonces ... si no</span> dentro del bucle <span class="block block-basico">para siempre</span>.</li>
+              <li>En la condición del <span class="block block-logica">si</span>, inserta una comparación lógica de menor que (<span class="block block-logica">&lt;</span>) del cajón <span class="block block-logica">Lógica</span>.</li>
+              <li>Coloca a la izquierda el bloque <span class="block block-entrada">nivel de luz</span> y a la derecha establece un umbral de oscuridad (por ejemplo, <span class="code-inline">100</span>).</li>
+              <li>Dentro de la rama <strong>entonces</strong>: añade el bloque <span class="block block-basico">mostrar leds</span> iluminando toda la matriz para simular la farola encendida.</li>
+              <li>Dentro de la rama <strong>si no</strong>: añade el bloque <span class="block block-basico">borrar la pantalla</span> para apagar la farola.</li>
+            </ol>
+
+            <div class="callout">
+              💡 <strong>¿Cómo mide luz la matriz LED?</strong> Los LEDs de la micro:bit funcionan de forma bidireccional: cuando no están emitiendo luz, detectan la pequeña corriente eléctrica que genera la luz ambiental al incidir sobre ellos.
+            </div>
+          </div>
+
+          <!-- Fase C -->
+          <div class="phase-box intermedio">
+            <h4>Fase C: Simulación y volcado a la placa física</h4>
+            <ol start="9">
+              <li>Observa el <strong>Simulador</strong> en MakeCode: al usar el bloque <span class="block block-entrada">nivel de luz</span>, aparecerá un dial solar interactivo sobre la micro:bit virtual para simular valores entre 0 y 255. Comprueba que por debajo de 100 se ilumina y por encima se apaga.</li>
+              <li>Conecta tu placa micro:bit por USB y pulsa <strong>Descargar</strong> para obtener el archivo <span class="code-inline">.hex</span>.</li>
+              <li>Arrastra o copia el archivo <span class="code-inline">.hex</span> a la unidad <span class="code-inline">MICROBIT</span>.</li>
+              <li>Tapa la placa con la mano para verificar el encendido automático al simular la noche.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 4. Conclusiones -->
+        <section class="caja-conclusiones">
+          <h3 style="font-size:1.05rem; margin-bottom:8px;">4. 💡 Conclusiones y resultados (Responde en tu memoria)</h3>
+          <ul style="padding-left:20px; font-size:0.93rem; color:var(--text-muted);">
+            <li>¿Qué nivel de luz marca tu micro:bit en el aula al pulsar el botón A? ¿El umbral de 100 ha sido adecuado o tuviste que recalibrarlo para las condiciones del aula?</li>
+            <li>Si cambias el operador <span class="block block-logica">&lt;</span> por <span class="block block-logica">&gt;</span>, ¿cómo reacciona el sistema y qué aplicación práctica diferente tendría?</li>
+            <li>¿Qué ocurre si el nivel de luz oscila cerca del umbral fijado? ¿Cómo ayuda un bloque de <span class="block block-basico">pausa (ms)</span> a evitar el parpadeo continuo?</li>
+          </ul>
+        </section>
+
+        <!-- 5. Propuestas de mejora -->
+        <section class="caja-mejora">
+          <h3 style="font-size:1.05rem; color:#92400e; margin-bottom:8px;">5. 🚀 Propuestas de mejora (Ampliación)</h3>
+          <ul style="padding-left:20px; font-size:0.93rem; color:#78350f;">
+            <li><strong>Farola regulable por botones:</strong> Programa el botón <span class="block block-entrada">A</span> para aumentar el umbral en +10 y el botón <span class="block block-entrada">B</span> para reducirlo en -10, permitiendo calibrar la sensibilidad en tiempo real mediante <span class="block block-variables">Variables</span>.</li>
+            <li><strong>Aviso sonoro nocturno:</strong> Añade un tono breve de la categoría <span class="block block-musica">Música</span> justo en el momento en que se activa la iluminación nocturna.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- Navegación inferior inyectada por layout.js -->
+    <div class="bottom-actions"></div>
+
+    <!-- Pie de página común inyectado por layout.js -->
+    <div id="footer-include"></div>
+  </main>
+
+  <script src="layout.js"></script>
+</body>
+</html>

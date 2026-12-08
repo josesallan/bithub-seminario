@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorio BBC micro:bit · Digitalización 4º ESO</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- Cabecera y menú desplegable desde layout.js -->
+  <div id="header-include"></div>
+
+  <main class="container">
+    <div style="background:#ffffff; border-left:5px solid #0097a7; padding:18px 22px; border-radius:6px; box-shadow:0 2px 4px rgba(0,0,0,0.04);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="font-size:1.25rem; margin-bottom:6px;">Itinerario de prácticas (12 retos)</h2>
+          <p style="color:#475569; font-size:0.95rem; margin-bottom:0;">
+            Avanza de forma progresiva desde el control básico de la matriz LED y los sensores integrados hasta la comunicación inalámbrica por radio y el control de circuitos externos mediante pines.
+          </p>
+        </div>
+        <a href="tutorial.html" style="background:var(--magenta); color:#ffffff; padding:8px 16px; border-radius:6px; text-decoration:none; font-weight:700; font-size:0.88rem; box-shadow:0 2px 6px rgba(216,27,96,0.25); white-space:nowrap;">
+          📘 Guía y Tutorial Docente &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div class="grid-practicas">
+
+      <!-- Práctica 01 -->
+      <article class="card">
+        <div>
+          <span class="tag-nivel">Práctica 01 · Inicial</span>
+          <h3>Latido y credenciales digitales</h3>
+          <p>Primer contacto con MakeCode, la matriz LED 5×5, bucles infinitos (<code>para siempre</code>) y volcado a la placa.</p>
+        </div>
+        <a href="practica-01.html" class="btn-card">Entrar a la práctica &rarr;</a>
+      </article>
+
+      <!-- Práctica 02 -->
+      <article class="card">
+        <div>
+          <span class="tag-nivel">Práctica 02 · Inicial</span>
+          <h3>Dado electrónico y Piedra-Papel-Tijera</h3>
+          <p>Uso del acelerómetro mediante gestos (<em>agitado</em>), variables, números aleatorios y condicionales básicos.</p>
+        </div>
+        <a href="practica-02.html" class="btn-card">Entrar a la práctica &rarr;</a>
+      </article>
+
+      <!-- Práctica 03 -->
+      <article class="card">
+        <div>
+          <span class="tag-nivel">Práctica 03 · Básico</span>
+          <h3>Contador de aforo y marcador</h3>
+          <p>Gestión de eventos de entrada con los pulsadores A, B y A+B e incremento y reinicio de variables numéricas.</p>
+        </div>
+        <a href="practica-03.html" class="btn-card">Entrar a la práctica &rarr;</a>
+      </article>
+
+      <!-- Práctica 04 -->
+      <article class="card">
+        <div>
+          <span class="tag-nivel">Práctica 04 · Básico</span>
+          <h3>Termómetro ambiental con alerta</h3>
+          <p>Lectura del sensor interno de temperatura y uso de operadores de comparación (<code>&gt;</code>, <code>&lt;</code>) para avisos.</p>
+        </div>
+        <a href="practica-04.html" class="btn-card">Entrar a la práctica &rarr;</a>
+      </article>
+
+      <!-- Práctica 05 -->
+      <article class="card intermedio">
+        <div>
+          <span class="tag-nivel">Práctica 05 · Intermedio</span>
+          <h3>Luz automática nocturna / Farola</h3>
+          <p>Lectura de luminosidad ambiental (0–255) con la matriz LED y automatización mediante umbrales analógicos.</p>
+        </div>
+        <a href="practica-05.html" class="btn-card">Entrar a la práctica &rarr;</a>
+      </article>
+
+      <!-- Práctica 06 -->
+      <article class="card intermedio">
+        <div>
+          <span class="tag-nivel">Práctica 06 · Intermedio</span>
+          <h3>Medidor de ruido en el aula (Sonómetro)</h3>
+          <p>Captura del nivel sonoro ambiental mediante el micrófono integrado y representación en gráfico de barras.</p>
+        </div>
+        <a href="practica-06.html" class="btn-card">Entrar a la práctica &rarr;</a>
+      </article>
+
+      <!-- Práctica 07 -->
+      <article class="card intermedio">
+        <div>
+          <span class="tag-nivel">Práctica 07 · Intermedio</span>
+          <h3>Brújula digital y orientador</h3>
+          <p>Calibración del magnetómetro integrado y evaluación de rangos angulares (0°–360°) con operadores lógicos.</p>
+        </div>
+        <a href="practica-07.html" class="btn-card">Entrar a la práctica &rarr;</a>
+      </article>
+
+      <!-- Práctica 08 -->
+      <article class="card intermedio">
+        <div>
+          <span class="tag-nivel">Práctica 08 · Intermedio</span>
+          <h3>Nivel de burbuja / Alarma antirrobo</h3>
+          <p>Lectura de inclinación y movimiento brusco en los ejes espaciales X, Y, Z mediante el acelerómetro.</p>
+        </div>
+        <a href="practica-08.html" class="btn-card">Entrar a la práctica &rarr;</a>
+      </article>
+
+      <!-- Práctica 09 -->
+      <article class="card avanzado">
+        <div>
+          <span class="tag-nivel">Práctica 09 · Avanzado</span>
+          <h3>Telégrafo inalámbrico y baliza Radio</h3>
+          <p>Comunicación inalámbrica entre dos placas micro:bit mediante grupos de radio, envío de mensajes y señal RSSI.</p>
+        </div>
+        <a href="practica-09.html" class="btn-card">Entrar a la práctica &rarr;</a>
+      </article>
+
+      <!-- Práctica 10 -->
+      <article class="card avanzado">
+        <div>
+          <span class="tag-nivel">Práctica 10 · Avanzado</span>
+          <h3>Semáforo peatonal con pines E/S</h3>
+          <p>Control de LEDs externos y resistencias mediante escritura digital (0/1) en los pines P0, P1, P2 y GND.</p>
+        </div>
+        <a href="practica-10.html" class="btn-card">Entrar a la práctica &rarr;</a>
+      </article>
+
+      <!-- Práctica 11 -->
+      <article class="card avanzado">
+        <div>
+          <span class="tag-nivel">Práctica 11 · Avanzado</span>
+          <h3>Dimmer y detector de conductividad</h3>
+          <p>Diferencia entre señal analógica (0–1023) y digital (0–1), salidas PWM y circuitos táctiles con agua o fruta.</p>
+        </div>
+        <a href="practica-11.html" class="btn-card">Entrar a la práctica &rarr;</a>
+      </article>
+
+      <!-- Práctica 12 -->
+      <article class="card avanzado">
+        <div>
+          <span class="tag-nivel">Práctica 12 · Proyecto final</span>
+          <h3>Estación telemétrica USB / Bluetooth</h3>
+          <p>Registro de datos en tiempo real (<em>Data Logging</em>) por puerto serie USB o conexión inalámbrica con móvil.</p>
+        </div>
+        <a href="practica-12.html" class="btn-card">Entrar a la práctica &rarr;</a>
+      </article>
+
+    </div>
+
+    <!-- Pie de página unificado desde layout.js -->
+    <div id="footer-include"></div>
+  </main>
+
+  <script src="layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial para el Profesorado · Creación de Prácticas con NotebookLM y CATEDU</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- Cabecera y navegación institucional gestionada por layout.js -->
+  <div id="header-include"></div>
+
+  <main class="container">
+
+    <!-- Bloque de bienvenida del tutorial -->
+    <section class="ficha-box" style="margin-bottom: 25px;">
+      <div class="ficha-header intermedio">
+        <div>
+          <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; opacity:0.9;">Guía Docente · IES Fco. Grande Covián</span>
+          <h2 style="font-size:1.45rem; margin-top:4px;">Creación Acelerada de Prácticas con NotebookLM y CATEDU</h2>
+        </div>
+        <span style="background:rgba(255,255,255,0.2); padding:5px 14px; border-radius:14px; font-weight:600; font-size:0.88rem;">Dpto. Tecnología</span>
+      </div>
+
+      <div class="ficha-body">
+        <p>
+          Cómo generar y maquetar en minutos las prácticas de <strong>BBC micro:bit</strong> 
+          utilizando <strong>Google NotebookLM</strong> y el libro abierto de referencia de <strong>CATEDU</strong>, 
+          manteniendo el diseño centralizado en <code>estilos.css</code> y la estructura compartida en <code>layout.js</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. El Flujo de Trabajo -->
+    <section class="ficha-box" style="margin-bottom: 25px;">
+      <div class="ficha-body">
+        <div class="ficha-seccion">
+          <h3>1. ¿Cómo funciona este método?</h3>
+          <p>
+            Para que todo el departamento trabaje coordinado y no tengamos que escribir el código HTML a mano desde cero, 
+            utilizamos <strong>Google NotebookLM</strong> como asistente de redacción y maquetación.
+          </p>
+          <p>
+            NotebookLM tiene acceso al libro de referencia y a nuestras plantillas de diseño. Mediante un <strong>prompt estructurado</strong>, 
+            extraerá el contenido didáctico y nos entregará directamente el archivo HTML con nuestras cabeceras, tarjetas, fases, 
+            cajas de consejo/aviso, figuras y los <strong>colores oficiales de MakeCode</strong> ya colocados.
+          </p>
+
+          <div class="callout-info callout">
+            📂 <strong>Regla de oro de coordinación:</strong> Cada docente trabajará únicamente sobre su práctica asignada (ejemplo: <code>practica-02.html</code>) y, si añade capturas, las guardará en <code>imagenes/</code>. No es necesario modificar <code>estilos.css</code> ni <code>layout.js</code> salvo que se incorpore una regla compartida.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Pasos en NotebookLM -->
+    <section class="ficha-box" style="margin-bottom: 25px;">
+      <div class="ficha-body">
+        <div class="ficha-seccion">
+          <h3>2. Preparación del Cuaderno en NotebookLM</h3>
+          <ol>
+            <li>
+              Entra con tu cuenta de Google en <a href="https://notebooklm.google.com" target="_blank" rel="noopener noreferrer" style="color:var(--magenta); font-weight:700;">NotebookLM (notebooklm.google.com)</a> y pulsa en <strong>+ Nuevo cuaderno</strong>.
+            </li>
+            <li>
+              <strong>Añadir Fuente 1 (El libro de referencia):</strong> Haz clic en <em>Añadir fuente &rarr; Enlace web</em> y pega la URL del recurso libre de CATEDU:<br>
+              <span class="code-inline">https://libros.catedu.es/books/escuela-40-programacion-en-primaria-y-secundaria-con-microbit</span>
+            </li>
+            <li>
+              <strong>Añadir Fuente 2 (Nuestra plantilla / referencia):</strong> Sube como archivo el documento <span class="code-inline">plantilla.html</span> que tienes en esta misma carpeta (o copia y pega su contenido como una <em>Nota pegada</em>).
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. El Prompt Maestro -->
+    <section class="ficha-box" style="margin-bottom: 25px;">
+      <div class="ficha-body">
+        <div class="ficha-seccion">
+          <h3>3. El "Prompt Maestro" (Copiar y Pegar en NotebookLM)</h3>
+          <p>
+            En la caja de chat de NotebookLM, pega exactamente el siguiente texto. Solo debes modificar los corchetes 
+            <span class="code-inline">[Indica aquí el número y título de la práctica...]</span> con la práctica que te haya tocado desarrollar:
+          </p>
+
+          <div style="position:relative;">
+            <button type="button" onclick="copiarPrompt()" id="btnCopiar" class="btn-volver" style="position:absolute; top:12px; right:12px; background-color:var(--magenta); border:none; cursor:pointer; z-index:2;">📋 Copiar Prompt</button>
+            <pre id="textoPrompt" style="background-color:#1e293b; color:#f8fafc; padding:20px; padding-top:52px; border-radius:8px; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:0.88rem; line-height:1.6; border:1px solid #334155; margin:16px 0; white-space:pre-wrap; word-break:break-word;">Actúa como profesor del Departamento de Tecnología del IES Fco. Grande Covián. 
+
+Basándote en el contenido y la explicación del libro de CATEDU para la práctica:
+"[Indica aquí el número y título de la práctica, ej: Práctica 02: Dado electrónico y Piedra-Papel-Tijera]",
+
+genera el código HTML completo de la ficha didáctica siguiendo estrictamente la estructura de "plantilla.html" y los criterios refinados en nuestras fichas de práctica.
+
+Requisitos obligatorios de maquetación y contenido:
+1. Nivel y tiempo: Define si el nivel es Inicial (sin clase extra en ficha-header), Intermedio (clase "ficha-header intermedio") o Avanzado (clase "ficha-header avanzado") y estima el tiempo en minutos (ej: 45 o 50 min).
+2. Sección 1 (Objetivo): Explica con tono motivador qué problema técnico resolvemos, qué sensores/actuadores usamos y qué conceptos de programación se aprenden.
+3. Sección 2 (Materiales): Lista la placa micro:bit (v1 o v2, indicando si se requiere v2 para alguna función concreta), cable USB de datos y cualquier hardware adicional si se requiere.
+4. Sección 3 (Desarrollo): Divide el trabajo en cajas de fase usando &lt;div class="phase-box"&gt; (con clase "intermedio" o "avanzado" si aplica: Fase A: Acceso y preparación / simulador, Fase B: Programación y lógica, Fase C: Volcado y prueba en placa real). Indica con claridad que no hace falta registro previo en MakeCode, usa nombres literales de bloques actuales de MakeCode (como "trazar gráfico de barras de ... hasta ..." o "reproduce secuencia tono ... durante ... pulso ...") y emplea marcadores explícitos como TuNombre, .hex y MICROBIT, además de incluir breves pistas ante fallos habituales (cable solo de carga o unidad no visible).
+5. Etiquetas de bloques MakeCode (MUY IMPORTANTE): Cada vez que cites un bloque, función o cajón de MakeCode, usa las pastillas con sus clases oficiales (añadiendo "block-wrap" si el texto es largo):
+   - Categoría Básico: &lt;span class="block block-basico"&gt;nombre&lt;/span&gt;
+   - Categoría Entrada: &lt;span class="block block-entrada"&gt;nombre&lt;/span&gt;
+   - Categoría Lógica: &lt;span class="block block-logica"&gt;nombre&lt;/span&gt;
+   - Categoría Bucles: &lt;span class="block block-bucles"&gt;nombre&lt;/span&gt;
+   - Categoría Música: &lt;span class="block block-musica"&gt;nombre&lt;/span&gt;
+   - Categoría LED: &lt;span class="block block-led"&gt;nombre&lt;/span&gt;
+   - Categoría Radio: &lt;span class="block block-radio"&gt;nombre&lt;/span&gt;
+   - Categoría Variables: &lt;span class="block block-variables"&gt;nombre&lt;/span&gt;
+   - Categoría Matemáticas: &lt;span class="block block-matematica"&gt;nombre&lt;/span&gt;
+   - Nombres de archivo, rutas o valores numéricos: &lt;span class="code-inline"&gt;valor&lt;/span&gt;
+6. Cajas especiales diferenciadas y oportunas:
+   - Usa &lt;div class="consejo-box"&gt; (o con "teal" / "intermedio") solo cuando aporte valor en ese momento del paso: para desglosar bloques con varios huecos/parámetros mediante &lt;div class="bloque-huecos"&gt; y &lt;div class="bloque-hueco-item"&gt;, para atajos pertinentes o para ampliaciones/conexión externa (como terminales 0 y GND) cuando encaje.
+   - Usa &lt;div class="callout"&gt;...&lt;/div&gt; para avisos o precauciones importantes y &lt;div class="callout-info callout"&gt;...&lt;/div&gt; para indicadores o comprobaciones físicas.
+7. Imágenes ilustrativas (si proceden): Inserta &lt;figure class="figura-practica"&gt; (o &lt;figure class="figura-practica compacta"&gt; para capturas amplias) con &lt;img src="imagenes/X.Y.png" alt="..."&gt; y &lt;figcaption&gt;...&lt;/figcaption&gt;, o &lt;div class="figuras-par"&gt;...&lt;/div&gt; cuando haya dos imágenes en paralelo a la misma altura.
+8. Sección 4 (Conclusiones): Redacta 3 preguntas de autoevaluación y reflexión para la memoria del alumno, animando a comprobar cambios en el simulador y comparar con la placa física.
+9. Sección 5 (Ampliación): Propón 2 retos extra para subir nota (ej: añadir sonidos, pausas calibradas, variables/umbrales o animaciones propias).
+10. Mantén los includes de header, footer y el script &lt;script src="layout.js"&gt;&lt;/script&gt;.
+
+Devuélveme exclusivamente el código HTML completo listo para guardar en archivo.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Chuleta visual de bloques y cajas -->
+    <section class="ficha-box" style="margin-bottom: 25px;">
+      <div class="ficha-body">
+        <div class="ficha-seccion">
+          <h3>4. Chuleta Rápida de Pastillas MakeCode y Cajas Especiales</h3>
+          <p>Si necesitas añadir o corregir bloques o recuadros manualmente, aquí tienes la muestra visual de las clases disponibles en <span class="code-inline">estilos.css</span>:</p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; margin-bottom:18px;">
+            <span class="block block-basico">Básico (#007acc)</span>
+            <span class="block block-entrada">Entrada (#d91b9c)</span>
+            <span class="block block-musica">Música (#e63b2e)</span>
+            <span class="block block-led">LED (#5c2d91)</span>
+            <span class="block block-radio">Radio (#d81b60)</span>
+            <span class="block block-bucles">Bucles (#00a651)</span>
+            <span class="block block-logica">Lógica (#00a896)</span>
+            <span class="block block-variables">Variables (#c02425)</span>
+            <span class="block block-matematica">Matemática (#8e24aa)</span>
+            <span class="code-inline">código / valores</span>
+          </div>
+
+          <div class="consejo-box">
+            <div class="consejo-titulo">🧩 Bloque azul (.consejo-box): consejos, anatomía de bloques y ampliaciones</div>
+            <p style="margin:0;">Úsalo cuando el paso lo requiera para explicar qué va en cada hueco de un bloque, dar un atajo útil o introducir una ampliación (como el uso de los pines <strong>0</strong> y <strong>GND</strong>).</p>
+          </div>
+
+          <div class="callout">
+            💡 <strong>Bloque crema (.callout): destacados y avisos</strong>. Úsalo para remarcar precauciones o comprobaciones importantes (por ejemplo, esperar a que termine el parpadeo al copiar el <span class="code-inline">.hex</span> o evitar borrar la pantalla si interfiere con el gráfico de barras).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Reparto de prácticas -->
+    <section class="ficha-box" style="margin-bottom: 25px;">
+      <div class="ficha-body">
+        <div class="ficha-seccion">
+          <h3>5. Estado y Reparto del Itinerario (12 Prácticas)</h3>
+          <p>El proyecto consta de 12 retos progresivos enlazados desde la portada. Consulta el estado actual para elegir cuál redactar:</p>
+
+          <table style="width:100%; border-collapse:collapse; margin-top:15px; font-size:0.92rem;">
+            <thead>
+              <tr>
+                <th style="border:1px solid var(--border-color); padding:10px 14px; text-align:left; background-color:#f1f5f9;">Nº</th>
+                <th style="border:1px solid var(--border-color); padding:10px 14px; text-align:left; background-color:#f1f5f9;">Título del Reto</th>
+                <th style="border:1px solid var(--border-color); padding:10px 14px; text-align:left; background-color:#f1f5f9;">Hardware / Sensores clave</th>
+                <th style="border:1px solid var(--border-color); padding:10px 14px; text-align:left; background-color:#f1f5f9;">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><strong>01</strong></td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Latido y credenciales LED</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Matriz LED 5x5, bucle infinito y texto</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><span class="tag-nivel" style="margin:0; background:#dcfce7; color:#15803d;">Afinada</span></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><strong>02</strong></td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Dado electrónico y Piedra-Papel-Tijera</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Acelerómetro (gesto agitar) y números aleatorios</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><span class="tag-nivel" style="margin:0; background:#fef3c7; color:#b45309;">Disponible</span></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><strong>03</strong></td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Contador de aforo y marcador</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Pulsadores A, B, A+B y variables numéricas</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><span class="tag-nivel" style="margin:0; background:#fef3c7; color:#b45309;">Disponible</span></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><strong>04</strong></td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Termómetro ambiental con alerta</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Sensor de temperatura integrado y condicionales</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><span class="tag-nivel" style="margin:0; background:#fef3c7; color:#b45309;">Disponible</span></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><strong>05</strong></td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Luz automática nocturna / Farola</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Matriz LED como sensor de luz (0-255) y umbrales</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><span class="tag-nivel" style="margin:0; background:#dcfce7; color:#15803d;">Completada</span></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><strong>06</strong></td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Medidor de ruido (Sonómetro)</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Micrófono (micro:bit v2) y gráfico de barras</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><span class="tag-nivel" style="margin:0; background:#dcfce7; color:#15803d;">Afinada</span></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><strong>07</strong></td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Brújula digital y orientador</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Magnetómetro, calibración y rumbos N-S-E-O</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><span class="tag-nivel" style="margin:0; background:#fef3c7; color:#b45309;">Disponible</span></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><strong>08</strong></td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Nivel de burbuja / Alarma antirrobo</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Inclinación (X/Y) y detección de movimiento</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><span class="tag-nivel" style="margin:0; background:#fef3c7; color:#b45309;">Disponible</span></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><strong>09</strong></td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Telégrafo inalámbrico y baliza Radio</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Módulo Radio (envío/recepción de cadenas y números)</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><span class="tag-nivel" style="margin:0; background:#fef3c7; color:#b45309;">Disponible</span></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><strong>10</strong></td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Semáforo peatonal con pines E/S</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Control de LEDs externos mediante pines P0, P1, P2</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><span class="tag-nivel" style="margin:0; background:#fef3c7; color:#b45309;">Disponible</span></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><strong>11</strong></td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Dimmer y detector de conductividad</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Lectura analógica en pin P0 y potenciómetro</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><span class="tag-nivel" style="margin:0; background:#fef3c7; color:#b45309;">Disponible</span></td>
+              </tr>
+              <tr>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><strong>12</strong></td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Estación telemétrica USB / Datos</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;">Envío de telemetría por puerto serie y graficado web</td>
+                <td style="border:1px solid var(--border-color); padding:10px 14px;"><span class="tag-nivel" style="margin:0; background:#fef3c7; color:#b45309;">Disponible</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Guardado y entrega -->
+    <section class="ficha-box">
+      <div class="ficha-body">
+        <div class="ficha-seccion">
+          <h3>6. Guardado, Comprobación y Envío</h3>
+          <ol>
+            <li>Copia la respuesta generada por NotebookLM.</li>
+            <li>Abre tu editor de texto favorito (VS Code, Notepad++, Bloc de Notas...) y pega el código.</li>
+            <li>Guarda el archivo en esta carpeta con el nombre exacto de la práctica (ej: <span class="code-inline">practica-02.html</span>) y, si usas imágenes, colócalas en <span class="code-inline">imagenes/</span>.</li>
+            <li>Haz <strong>doble clic sobre el archivo guardado</strong>: se abrirá en tu navegador web con los estilos, menús, figuras y colores aplicados exactamente igual que en la web final.</li>
+            <li>Envía el archivo <span class="code-inline">.html</span> resultante (y las imágenes nuevas si las hubiera) a José para incorporarlo al servidor web.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navegación inferior inyectada por layout.js -->
+    <div class="bottom-actions">
+      <a href="index.html" class="btn-volver">&larr; Volver a la página inicial</a>
+    </div>
+
+    <!-- Pie de página común inyectado por layout.js -->
+    <div id="footer-include"></div>
+  </main>
+
+  <script src="layout.js"></script>
+
+  <script>
+    function copiarPrompt() {
+      const texto = document.getElementById("textoPrompt").innerText;
+      navigator.clipboard.writeText(texto).then(() => {
+        const btn = document.getElementById("btnCopiar");
+        btn.innerText = "✅ ¡Copiado!";
+        btn.style.backgroundColor = "#16a34a";
+        setTimeout(() => {
+          btn.innerText = "📋 Copiar Prompt";
+          btn.style.backgroundColor = "var(--magenta)";
+        }, 2500);
+      }).catch(() => {
+        alert("Selecciona el texto y cópialo manualmente con Ctrl+C");
+      });
+    }
+  </script>
+</body>
+</html>
